@@ -1,10 +1,10 @@
 /* Dusk Timber offline worker. Built by vite.config.ts from sw.template.js; do not edit dist/sw.js. */
-const VERSION = "ad70c47fd735";
+const VERSION = "f634b7861f19";
 const PRECACHE = [
   "./",
   "apple-touch-icon.png",
-  "assets/index-DcrNIS4s.js",
-  "assets/index-tsgBh6NE.css",
+  "assets/index-AG-6gDex.css",
+  "assets/index-BRiu8Rgg.js",
   "favicon.svg",
   "icon-192.png",
   "icon-512.png",
