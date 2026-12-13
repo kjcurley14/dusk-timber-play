@@ -1,12 +1,13 @@
 # Dusk Timber — play build
 
-This repo is only the compiled, playable build of Dusk Timber (a static PWA: `index.html`, `assets/`, `sprites/`, the service worker).
+This repo is only the compiled, playable build of Dusk Timber: a static web app (`index.html`, `assets/`, `sprites/`, the service worker). Nothing here is edited by hand, this README included.
 
-**The source of truth is [kjcurley14/timbertiming](https://github.com/kjcurley14/timbertiming)** (`prototype/`). All changes are made there; this repo is regenerated from it with:
+**The game is developed in [kjcurley14/timbertiming](https://github.com/kjcurley14/timbertiming)** (`prototype/`). Every push to its `main` that passes the tests is built and published here on its own, replacing these files. `build.json` names the commit of `timbertiming` the build came from.
+
+To publish by hand instead (from a branch, say), from `timbertiming/prototype`:
 
 ```bash
-cd timbertiming/prototype
-npm run publish-play -- path/to/dusk-timber-play
+npm run publish-play -- --commit path/to/dusk-timber-play
 ```
 
-That runs the tests, builds, swaps the bundle in here, and writes `build.json`, which names the branch and commit of `timbertiming` the build came from. Do not edit files here by hand.
+then push this repo.
