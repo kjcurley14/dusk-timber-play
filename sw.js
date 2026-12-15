@@ -1,10 +1,10 @@
 /* Dusk Timber offline worker. Built by vite.config.ts from sw.template.js; do not edit dist/sw.js. */
-const VERSION = "95e95447daee";
+const VERSION = "bdecdc1ec207";
 const PRECACHE = [
   "./",
   "apple-touch-icon.png",
-  "assets/index-Bh6bLv6b.css",
-  "assets/index-BzXUeDLR.js",
+  "assets/index-D2a1NLnw.js",
+  "assets/index-SSJevlUU.css",
   "favicon.svg",
   "icon-192.png",
   "icon-512.png",
@@ -53,6 +53,11 @@ const PRECACHE = [
   "sprites/jill/shirt-1.png",
   "sprites/jill/shirt-2.png",
   "sprites/jill/shirt-3.png",
+  "sprites/night/brute/walk-0.webp",
+  "sprites/night/sprite/walk-0.webp",
+  "sprites/night/stag/walk-0.webp",
+  "sprites/night/stalker/walk-0.webp",
+  "sprites/night/wailer/walk-0.webp",
   "sprites/tree.png"
 ];
 const CACHE = `dusk-timber-${VERSION}`;
