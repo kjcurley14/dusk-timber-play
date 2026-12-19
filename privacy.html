@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dusk Timber — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e6;
+      --paper-deep: #efe4cf;
+      --ink: #3a2e22;
+      --muted: #72634f;
+      --gold: #a6843d;
+      --line: #e4d5b4;
+      --forest: #2c4a34;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+      background: var(--paper-deep);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: 0 12px 32px rgb(40 30 16 / 0.08);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    a { color: var(--forest); text-decoration: underline; text-underline-offset: 2px; }
+    h1 { font-family: Georgia, serif; color: var(--gold); margin: 0 0 1rem; font-size: 1.9rem; line-height: 1.2; }
+    h2 { color: var(--ink); margin: 1.75rem 0 0.6rem; font-size: 1.2rem; }
+    h3 { color: var(--forest); margin: 1.25rem 0 0.4rem; font-size: 1.05rem; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 0.35rem 0; }
+    code { background: var(--paper-deep); padding: 0.12rem 0.35rem; border-radius: 0.35rem; font-size: 0.9em; }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--line); padding: 0.5rem 0.65rem; text-align: left; }
+    th { background: var(--paper-deep); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Dusk Timber pages">
+      <a href="./">← Play Dusk Timber</a>
+      <a href="./support.html">Player Support &amp; FAQ</a>
+    </nav>
+    <h1>Dusk Timber — Privacy Policy</h1>
+<p><strong>Effective Date:</strong> <code>TODO(Kevin): insert release date</code><br><strong>Developer / Studio:</strong> <code>TODO(Kevin): insert studio or developer name</code><br><strong>Contact Email:</strong> <code>TODO(Kevin): insert support/privacy email</code><br><strong>Website:</strong> <code>TODO(Kevin): insert website or GitHub Pages URL</code></p>
+<p>Dusk Timber is designed from the ground up as a <strong>single-player, offline-first game</strong> with no user accounts, no advertising SDKs, no third-party analytics, and no tracking.</p>
+<hr>
+<h2>1. Summary</h2>
+<ul>
+<li><strong>No account required:</strong> You never need to create an account, sign in, or share your name, email, or phone number to play.</li>
+<li><strong>No ads or tracking:</strong> Dusk Timber contains zero third-party ad networks, behavioral trackers, or telemetry servers.</li>
+<li><strong>No data selling:</strong> We do not collect, sell, rent, or share your personal data with third parties.</li>
+<li><strong>Local-first saves:</strong> Your game progress, camp upgrades, cosmetics, and settings stay on your device.</li>
+</ul>
+<hr>
+<h2>2. Data Stored Locally on Your Device</h2>
+<p>Dusk Timber stores the following data <strong>only on your device</strong> (using browser <code>localStorage</code> on web/PWA and the local app sandbox on iOS, Android, and Steam):</p>
+<ul>
+<li><strong>Game save data:</strong> Camp upgrades, unlocked looks, feats, logger mastery, best nights, daily/weekly records, custom logger names you enter, and your Settings preferences.</li>
+<li><strong>Optional Playtest Stats (Off by Default):</strong> If you explicitly enable <strong>Settings → Playtest → Keep play stats</strong>, the app records anonymous local session summaries (runs played, nights reached, session length, and which screen was last open) solely on your device. This data is <strong>never transmitted automatically</strong>. You can view or copy the JSON manually via <strong>COPY STATS</strong> to share playtest feedback, and turning the toggle <strong>OFF</strong> immediately deletes all stored play stats.</li>
+</ul>
+<hr>
+<h2>3. Optional Platform Services (iOS, Android, Steam)</h2>
+<p>On native store builds, Dusk Timber integrates only with the operating system's first-party gaming services if you are signed in at the OS/store level:</p>
+<ul>
+<li><strong>Apple Game Center (iOS):</strong> Submits your daily, weekly, and endless scores and unlocks the 30 Dusk Timber achievements when you are signed into Game Center. Handled under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.</li>
+<li><strong>Google Play Games Services (Android):</strong> Submits leaderboard scores and achievements when signed into Google Play Games. Handled under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+<li><strong>Steamworks (Windows / Linux / Steam Deck):</strong> Submits leaderboard scores, unlocks achievements, and (when enabled in Steam) syncs your save JSON via Steam Cloud. Handled under <a href="https://store.steampowered.com/privacy_agreement/" target="_blank" rel="noopener noreferrer">Valve's Privacy Policy</a>.</li>
+</ul>
+<p>We do not operate any backend server of our own and do not receive personal profile data from Apple, Google, or Valve.</p>
+<hr>
+<h2>4. Local Notifications (iOS)</h2>
+<p>On iOS, after finishing three daily runs, Dusk Timber may offer an <strong>optional local Daily Reminder</strong> (off by default, controllable anytime in <strong>Settings → Daily reminder</strong>). If enabled, your device schedules at most one local notification per day at the hour you normally play. No push-notification token or device identifier is sent to any server.</p>
+<hr>
+<h2>5. Share Card</h2>
+<p>When you tap <strong>SHARE</strong> on the result screen, Dusk Timber creates a plain-text emoji summary of your run (no personal information or device IDs) and hands it to your device's native share sheet or clipboard only when you request it.</p>
+<hr>
+<h2>6. Children's Privacy</h2>
+<p>Dusk Timber does not knowingly collect personal information from anyone, including children under 13 (or the applicable age of digital consent in your jurisdiction). Because the game does not require an account or transmit personal data, no personal information is collected from players of any age.</p>
+<hr>
+<h2>7. Deleting Your Data</h2>
+<p>You control all local data directly on your device:</p>
+<ul>
+<li><strong>Clear Play Stats:</strong> Toggle <strong>Settings → Playtest → Keep play stats</strong> to <strong>OFF</strong>.</li>
+<li><strong>Delete Save Data:</strong> Uninstall the app (or clear site storage for the web version in your browser settings). On Steam, you can also disable Steam Cloud for Dusk Timber and delete the local save file.</li>
+</ul>
+<hr>
+<h2>8. Changes to This Policy</h2>
+<p>If Dusk Timber's data practices ever change (for example, if optional cloud features are added in a future update), we will update this page and the Effective Date above before releasing the change.</p>
+<hr>
+<h2>9. Contact</h2>
+<p>Questions about privacy or this policy? Contact us at <code>TODO(Kevin): insert support/privacy email</code>.</p>
+  </main>
+</body>
+</html>
