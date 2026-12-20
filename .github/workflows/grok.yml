@@ -1,0 +1,72 @@
+# Trigger Grok Build from any issue or PR by commenting `@grok ...` (from iPhone or desktop).
+# Same triggers, owner guard, permissions, and timeout as the @claude workflow used in kjcurley14/TankDuel.
+# Auth: uses XAI_API_KEY (xAI API key from https://console.x.ai, recommended for CI) if set,
+# else falls back to GROK_AUTH_JSON (contents of ~/.grok/auth.json after `grok login`, SuperGrok).
+# If neither secret is set yet, the job safely skips with a notice.
+name: Grok Build
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  grok:
+    if: |
+      github.actor == 'kjcurley14' && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@grok')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@grok')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@grok')) ||
+        (github.event_name == 'issues' && (contains(github.event.issue.body, '@grok') || contains(github.event.issue.title, '@grok')))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - name: Check Grok credentials
+        id: auth
+        env:
+          HAS_API_KEY: ${{ secrets.XAI_API_KEY != '' }}
+          HAS_AUTH_JSON: ${{ secrets.GROK_AUTH_JSON != '' }}
+        run: |
+          if [ "$HAS_API_KEY" = "true" ]; then
+            echo "mode=api" >> "$GITHUB_OUTPUT"
+          elif [ "$HAS_AUTH_JSON" = "true" ]; then
+            echo "mode=authjson" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Grok Build not configured::Add XAI_API_KEY (from https://console.x.ai, recommended) or GROK_AUTH_JSON (contents of ~/.grok/auth.json after 'grok login') in repo Settings -> Secrets and variables -> Actions."
+          fi
+
+      - name: Checkout repository
+        if: steps.auth.outputs.mode != 'none'
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      # sandsaber/grok-build-action pinned to main @ 2026-08-25 ("Format tracking comments as Grok's reply").
+      # In tag mode the action pushes Grok's commits to a new grok/issue-N-* or grok/pr-N-* branch
+      # and posts a compare link; it does not open a pull request or push to the PR's own branch.
+      - name: Run Grok Build (xAI API key)
+        if: steps.auth.outputs.mode == 'api'
+        uses: sandsaber/grok-build-action@42298f38f5240e113acf7915a18849a973ed651e # main, 2026-08-25
+        with:
+          xai_api_key: ${{ secrets.XAI_API_KEY }}
+          trigger_phrase: '@grok'
+
+      - name: Run Grok Build (SuperGrok auth.json fallback)
+        if: steps.auth.outputs.mode == 'authjson'
+        uses: sandsaber/grok-build-action@42298f38f5240e113acf7915a18849a973ed651e # main, 2026-08-25
+        with:
+          grok_auth_json: ${{ secrets.GROK_AUTH_JSON }}
+          trigger_phrase: '@grok'
